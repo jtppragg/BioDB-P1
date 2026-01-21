@@ -14,70 +14,7 @@ format:
     toc-depth: 2
 ---
 
-## Materials and methods {.unnumbered}
-
-### Mermaid {.unnumbered}
-
-To create an ER diagram with just entities and relationships:
-
-```{mermaid}
-erDiagram
-  Customer ||--o{ Order : places
-  Order ||--|{ LineItem : contains
-  Customer }|..|{ DeliveryAddress : uses
-```
-
-But you can also include attributes with their data types:
-
-```{mermaid}
-erDiagram
-    Customer ||--o{ Order : places
-    Customer {
-        string name
-        string custNumber
-        string sector
-    }
-    Order ||--|{ LineItem : contains
-    Order {
-        int orderNumber
-        string deliveryAddress
-    }
-    LineItem {
-        string productCode
-        int quantity
-        float pricePerUnit
-    }
-```
-
-End even evolve into a logical design including keys and comments:
-
-```{mermaid}
-erDiagram
-    Car ||--o{ NamedDriver : allows
-    Car {
-        string registrationNumber PK
-        string make
-        string model
-        string[] parts
-    }
-    Person ||--o{ NamedDriver : is
-    Person {
-        string driversLicense PK "The license #"
-        string(99) firstName "Only 99 characters are allowed"
-        string lastName
-        string phone UK
-        int age
-    }
-    NamedDriver {
-        string carRegistrationNumber PK, FK
-        string driverLicence PK, FK
-    }
-    Manufacturer only one to zero or more Car : makes
-```
-
-### SQL queries {.unnumbered}
-
-First, you should create a database connection:
+## Initial setup {.unnumbered .unlisted}
 
 ```{r}
 library(DBI)
@@ -90,18 +27,6 @@ dbExam <- dbConnect(RMySQL::MySQL(),
     user = "student",
     password = "sql")
 ```
-
-Then, you can include as many SQL code chunks as needed:
-
-```{sql connection=dbExam}
-SHOW TABLES;
-```
-
-### External figures {.unnumbered}
-
-You can include your MySQL WorkBench diagram from a PNG file using the following syntax:
-
-![](your_MWB_diagram.png)
 
 ## First exercise
 
